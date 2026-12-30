@@ -1,0 +1,98 @@
+/* Six themes. Every text colour reaches 7:1 on --bg, --surface and --raised (tests/unit/contrast). */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0e0d0a;
+  --raised: #191710;
+  --ink: #f2efe6;
+  --muted: #c4bfb0;
+  --accent: #d4af37;
+  --accent2: #7fd4c8;
+  --good: #8fdd8a;
+  --warn: #ffc266;
+  --bad: #ffa3a3;
+  --on-accent: #000000;
+  --line: #3a3424;
+  --control: #8d8262;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #d9d9d9;
+  --surface: #e6e6e6;
+  --raised: #f2f2f2;
+  --ink: #121212;
+  --muted: #2e2e2e;
+  --accent: #4d3800;
+  --accent2: #083f47;
+  --good: #0d3f14;
+  --warn: #5a2d00;
+  --bad: #6b0712;
+  --on-accent: #ffffff;
+  --line: #b4b4b4;
+  --control: #5c5c5c;
+}
+[data-theme='playful'] {
+  color-scheme: light;
+  --bg: #ecd5e1;
+  --surface: #f5e4ec;
+  --raised: #fdf3f8;
+  --ink: #29081d;
+  --muted: #471636;
+  --accent: #7a0c3a;
+  --accent2: #351075;
+  --good: #033d36;
+  --warn: #5c2b02;
+  --bad: #6e0a0a;
+  --on-accent: #ffffff;
+  --line: #c99db4;
+  --control: #7d4766;
+}
+[data-theme='professional'] {
+  color-scheme: light;
+  --bg: #d3dceb;
+  --surface: #e2e9f5;
+  --raised: #f2f6fd;
+  --ink: #0b1730;
+  --muted: #22345a;
+  --accent: #12307a;
+  --accent2: #023c5c;
+  --good: #023b2c;
+  --warn: #562c00;
+  --bad: #660b18;
+  --on-accent: #ffffff;
+  --line: #a3b2cc;
+  --control: #4a5d82;
+}
+[data-theme='artistic'] {
+  color-scheme: dark;
+  --bg: #170d20;
+  --surface: #23152f;
+  --raised: #2e1c3e;
+  --ink: #f4e9df;
+  --muted: #d7c2dc;
+  --accent: #f7c74a;
+  --accent2: #f8a5d0;
+  --good: #7ce9d6;
+  --warn: #ffbd80;
+  --bad: #ffabb8;
+  --on-accent: #170d20;
+  --line: #533a66;
+  --control: #a98cc0;
+}
+[data-theme='techno'] {
+  color-scheme: dark;
+  --bg: #040a07;
+  --surface: #0a1710;
+  --raised: #112319;
+  --ink: #d5f5e2;
+  --muted: #9fd2b5;
+  --accent: #52ec93;
+  --accent2: #4fd8ee;
+  --good: #a9ee55;
+  --warn: #ffd166;
+  --bad: #ff9ebd;
+  --on-accent: #04140b;
+  --line: #24533a;
+  --control: #4ea87a;
+}

@@ -1,0 +1,37 @@
+import { sample } from './sample.js';
+import { offersScreen } from './offers.js';
+import { yearsScreen } from './years.js';
+import { compareScreen } from './compare.js';
+import { editScreen } from './editor.js';
+
+const text = 'str';
+const grant = {
+  id: text, type: { oneOf: ['rsu', 'options'] }, units: text, price: text, strike: text, months: text, cliff: text,
+  freq: { oneOf: ['monthly', 'quarterly', 'yearly', 'custom'] }, split: text, discount: text,
+};
+const currency = { oneOf: Intl.supportedValuesOf('currency') };
+const offer = {
+  id: text, name: text, currency, start: text, base: text, raise: text, benefits: text,
+  bonusKind: { oneOf: ['percent', 'fixed'] }, bonus: text, guaranteed: 'bool', signOn: text, signOnYear: { oneOf: [1, 2, 3, 4, 5] }, clawback: text,
+  grants: { list: grant },
+  answers: { kind: text, share: text, vesting: text, leave: text, sell: text, targets: text },
+  createdAt: 'num', updatedAt: 'num', sample: { opt: 'bool' },
+};
+const rate = { id: text, from: currency, to: currency, rate: text, on: 'num', updatedAt: 'num', sample: { opt: 'bool' } };
+
+export const app = {
+  slug: 'vest-view',
+  name: 'Vest View',
+  about: 'See what a job offer really pays, year by year: salary, bonus, RSUs, options, cliffs and vesting. It goes with Chapter 8 of RECRUITED. Estimates before tax. Not financial, tax or legal advice.',
+  defaults: {},
+  settingsSpec: {},
+  collections: { offers: offer, rates: rate },
+  labels: { offers: 'offers', rates: 'exchange rates' },
+  sample,
+  routes: [
+    { path: '', label: 'Offers', render: offersScreen },
+    { path: 'years', label: 'Years', render: yearsScreen },
+    { path: 'compare', label: 'Compare', render: compareScreen },
+    { path: 'edit', render: editScreen },
+  ],
+};
