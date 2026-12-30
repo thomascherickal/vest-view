@@ -25,7 +25,7 @@ Figures are estimates before tax. They are not financial, tax or legal advice.
 
 ## Privacy and offline use
 
-Your numbers stay in your browser on your device. There is no account, no analytics, no cookies and no AI. After one visit the app works without a connection. Export a backup file from "Your data" whenever you like.
+Your numbers stay in your browser on your device. There is no account, no analytics and no cookies. An optional AI assistant works only with your own OpenRouter key, and only what you ask it leaves the device. After one visit the app works without a connection. Export a backup file from "Your data" whenever you like.
 
 ## Install it
 

@@ -1,12 +1,7 @@
 import { h, button } from '../core/dom.js';
+import { toggleSample } from './sample-data.js';
 
-export function loadSample(ctx) {
-  return ctx.store.update((d) => {
-    const extra = ctx.app.sample(ctx.now());
-    for (const [name, records] of Object.entries(extra)) d[name].push(...records);
-    ctx.app.repair?.(d);
-  }).then(ctx.rerender);
-}
+export const loadSample = (ctx) => toggleSample(ctx, 'add').then(ctx.rerender);
 
 /** The first-visit card: what to do, one main action and the sample data button. */
 export const emptyState = (ctx, title, text, action, onAction) =>

@@ -13,11 +13,12 @@ export function paintBrowserBar() {
   if (background) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
 }
 
+// Saved under "<slug>:look"; the older "<slug>:theme" key is ignored, so everyone starts once on Professional.
 export function setTheme(slug, theme, storage = globalThis.localStorage) {
-  const id = THEMES.some(([t]) => t === theme) ? theme : 'dark';
+  const id = THEMES.some(([t]) => t === theme) ? theme : 'professional';
   document.documentElement.dataset.theme = id;
   try {
-    storage.setItem(`${slug}:theme`, id);
+    storage.setItem(`${slug}:look`, id);
   } catch {
     /* the theme still applies for this visit */
   }

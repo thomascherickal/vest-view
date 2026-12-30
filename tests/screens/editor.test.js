@@ -51,10 +51,10 @@ describe('offer editor', () => {
     expect(ctx.store.data.offers[0].name).toBe('Renamed');
     click('Delete offer');
     await settle();
-    expect(ctx.store.data.offers.map((o) => o.id)).toEqual(['sample-b']);
+    expect(ctx.store.data.offers.map((o) => o.id)).toEqual(ctx.app.sample(0).offers.slice(1).map((o) => o.id));
     click('Undo');
     await settle();
-    expect(ctx.store.data.offers).toHaveLength(2);
+    expect(ctx.store.data.offers).toHaveLength(20);
     go(ctx, 'edit/nope');
     expect($('h1').textContent).toBe('That offer is gone');
     expect(byText('See the years')).toBeUndefined();

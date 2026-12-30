@@ -12,4 +12,9 @@ export const toy = {
     { path: 'hidden', render: (ctx, params) => `hidden ${params.join('+')}` },
   ],
 };
+/** The same toy with the AI assistant switched on. */
+export const toyAi = {
+  ...toy,
+  ai: { queries: Array.from({ length: 10 }, (_, i) => `Question ${i + 1}?`), context: (d) => `${d.things.length} things` },
+};
 export const tick = (ms = 20) => new Promise((resolve) => setTimeout(resolve, ms));

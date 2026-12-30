@@ -13,7 +13,7 @@ describe('offers screen', () => {
     ctx.rerender();
     click('Try sample data');
     await settle();
-    expect($$('.offer')).toHaveLength(2);
+    expect($$('.offer')).toHaveLength(20);
     expect($('main').textContent).toContain('Year 2 drops 11.8%');
     expect($('main').textContent).toContain('Not financial, tax or legal advice.');
     click('Remove sample data');

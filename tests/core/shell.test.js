@@ -66,7 +66,7 @@ describe('boot', () => {
     click('Remove sample data');
     await tick();
     expect(ctx.store.data.things.map((t) => t.text)).toEqual(['real']);
-    expect($('[data-id="sample"]')).toBeNull();
+    expect($('[data-id="sample"]').textContent).toContain('Sample data removed.');
     expect($('[data-id="export"]')).not.toBeNull();
   });
 });

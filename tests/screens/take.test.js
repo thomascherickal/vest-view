@@ -23,7 +23,7 @@ describe('take it with you', () => {
     await ctx.store.update((d) => d.offers.splice(0, 1));
     go(ctx, '');
     await settle();
-    expect(ctx.store.data.offers).toHaveLength(1);
+    expect(ctx.store.data.offers).toHaveLength(19);
   });
 });
 
@@ -39,10 +39,14 @@ describe('compare screen', () => {
   it('gives the verdict, follows the share price and respects the choice', async () => {
     const ctx = await start('compare', { sample: true });
     const verdict = () => $('.verdict').textContent;
+    expect(verdict()).toBe('Ridgeline Systems, Staff Engineer pays more in year 1 and over four years.');
+    const boxes = $$('input[type="checkbox"]');
+    boxes[2].click();
+    boxes[3].click();
     expect(verdict()).toBe('Offer A pays more in year 1. Offer B pays more over four years.');
     type($('.price input'), '0');
     expect(verdict()).toContain('Offer B pays more over four years.');
-    const [a] = $$('input[type="checkbox"]');
+    const [a] = boxes;
     a.click();
     expect($('main').textContent).toContain('Choose at least two offers.');
     a.click();
@@ -55,12 +59,12 @@ describe('compare screen', () => {
     await ctx.store.update((d) => ['c', 'd', 'e'].forEach((id) => d.offers.push({ ...first, id, name: '' })));
     go(ctx, 'compare');
     const boxes = $$('input[type="checkbox"]');
-    boxes[4].click();
-    expect(boxes[4].checked).toBe(false);
+    boxes.at(-1).click();
+    expect(boxes.at(-1).checked).toBe(false);
     expect($('.toast').textContent).toContain('Up to four');
     boxes[0].click();
-    boxes[4].click();
-    expect(boxes[4].checked).toBe(true);
+    boxes.at(-1).click();
+    expect(boxes.at(-1).checked).toBe(true);
     expect($('table').textContent).toContain('Untitled offer');
   });
   it('needs a typed, dated rate for another currency', async () => {

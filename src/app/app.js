@@ -28,6 +28,20 @@ export const app = {
   collections: { offers: offer, rates: rate },
   labels: { offers: 'offers', rates: 'exchange rates' },
   sample,
+  ai: {
+    queries: [
+      "Explain the difference between RSUs and stock options in plain words.",
+      "What does a one-year cliff mean for me if I leave after eleven months?",
+      "Compare my offers: which one pays more over four years, and why?",
+      "Which numbers in my offers are guaranteed and which are only promises?",
+      "What questions should I ask a recruiter about the equity in this offer?",
+      "How does a back-loaded vesting schedule change what I earn each year?",
+      "What happens to my unvested shares if the company is acquired?",
+      "Explain a signing bonus clawback and how to spot one.",
+      "How should I think about a startup's options versus a public company's RSUs?",
+      "What should I check before I trust the share price an offer uses?",
+    ],
+  },
   routes: [
     { path: '', label: 'Offers', render: offersScreen },
     { path: 'years', label: 'Years', render: yearsScreen },

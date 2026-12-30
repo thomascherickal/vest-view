@@ -65,6 +65,7 @@ describe('service worker', () => {
   });
   it('leaves other requests alone', async () => {
     expect(await get('https://example.test/other-app/x.js')).toBeUndefined();
+    expect(await get('https://openrouter.ai/api/v1/models')).toBeUndefined();
     expect(await get(`${base}a`, { method: 'POST' })).toBeUndefined();
   });
   it('skips waiting only when asked', () => {

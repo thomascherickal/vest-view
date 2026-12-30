@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { appName, screens, sampleText, home } from './app.fixture.js';
+import { appName, screens as appScreens, sampleText, home } from './app.fixture.js';
 
 const themes = ['dark', 'light', 'playful', 'professional', 'artistic', 'techno'];
+const screens = [...appScreens, 'ai-settings'];
+test.beforeEach(({ page }) => page.route('https://openrouter.ai/**', (r) => r.fulfill({ json: { data: [] }, headers: { 'access-control-allow-origin': '*' } }))); // never the real network
 const open = async (page, hash = home) => page.goto(`./#/${hash}`);
 const sample = async (page) => {
   await open(page);
@@ -74,7 +76,7 @@ test('exports, deletes everything, imports and gets the same data back', async (
   await open(page, 'data');
   await page.getByLabel('Backup file').setInputFiles(file);
   await page.getByRole('button', { name: 'Replace' }).click();
-  await expect(page.getByRole('button', { name: 'Remove sample data' })).toBeVisible();
+  await expect(page.locator('.banners').getByRole('button', { name: 'Remove sample data' })).toBeVisible();
   await open(page, 'data');
   const [again] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export my data' }).click()]);
   const second = info.outputPath('again.json');

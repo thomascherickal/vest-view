@@ -32,6 +32,6 @@ describe('regressions', () => {
     await ctx.store.update((d) => d.offers.splice(0, 1));
     click('Undo');
     await settle();
-    expect(ctx.store.data.offers.map((o) => o.id)).toEqual(['sample-b']);
+    expect(ctx.store.data.offers.map((o) => o.id)).toEqual(ctx.app.sample(0).offers.slice(1).map((o) => o.id));
   });
 });

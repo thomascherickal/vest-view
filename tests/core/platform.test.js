@@ -7,16 +7,16 @@ describe('theme', () => {
   it('remembers the choice under this app only', () => {
     document.documentElement.style.setProperty('--bg', '#123456');
     expect(setTheme('toy-app', 'light')).toBe('light');
-    expect(localStorage.getItem('toy-app:theme')).toBe('light');
+    expect(localStorage.getItem('toy-app:look')).toBe('light');
     expect(document.querySelector('meta[name="theme-color"]').content).toBe('#123456');
     document.documentElement.style.removeProperty('--bg');
   });
-  it('falls back to dark, even without storage', () => {
-    expect(setTheme('toy-app', 'nope', { setItem: () => { throw new Error(); } })).toBe('dark');
+  it('falls back to professional, even without storage', () => {
+    expect(setTheme('toy-app', 'nope', { setItem: () => { throw new Error(); } })).toBe('professional');
   });
   it('applies the saved theme before first paint', async () => {
     document.documentElement.dataset.app = 'toy-app';
-    localStorage.setItem('toy-app:theme', 'techno');
+    localStorage.setItem('toy-app:look', 'techno');
     await import('../../src/core/theme-boot.js?saved');
     expect(document.documentElement.dataset.theme).toBe('techno');
     localStorage.clear();

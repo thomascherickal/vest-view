@@ -43,3 +43,10 @@ describe.each(ids)('%s theme', (id) => {
 it('gives all six themes their own page, button and accent colours', () => {
   for (const name of ['bg', 'btn', 'accent']) expect(new Set(ids.map((id) => tokens(id)[name])).size, name).toBe(6);
 });
+
+it('colours the AI assistant only with text and card tokens that are checked above', () => {
+  const ai = readFileSync('styles/ai.css', 'utf8');
+  expect(ai).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+  for (const [, token] of ai.matchAll(/(?:^|[ ;{])color: var\(--([\w-]+)\)/g)) expect(['ink', 'muted', 'accent', 'warn', 'bad']).toContain(token);
+  for (const [, token] of ai.matchAll(/background: var\(--([\w-]+)\)/g)) expect(['surface', 'surface2', 'raised']).toContain(token);
+});

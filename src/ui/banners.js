@@ -1,5 +1,7 @@
 import { h, button } from '../core/dom.js';
 import { needsExport } from '../core/backup.js';
+import { recordError } from '../ai/errors.js';
+import { hasSample, sampleState, setSampleState, toggleSample } from './sample-data.js';
 
 const PROBLEMS = {
   blocked: 'This browser is blocking storage (a private window?). Your work stays on screen, but it will not be kept. Export it from Your data.',
@@ -7,7 +9,10 @@ const PROBLEMS = {
   failed: 'That could not be saved. Your text is still on screen. Try again, or export a backup from Your data.',
 };
 
-export const storageBanner = (shell, kind) => shell.banner('storage', h('strong', null, 'Not saved. '), PROBLEMS[kind]);
+export function storageBanner(shell, kind) {
+  recordError('storage', PROBLEMS[kind], kind);
+  shell.banner('storage', h('strong', null, 'Not saved. '), PROBLEMS[kind]);
+}
 
 export function exportBanner(shell, store, now) {
   if (!needsExport(store.data.meta, now)) return shell.banner('export');
@@ -33,13 +38,17 @@ export function updateBanner(shell, reload) {
   shell.banner('update', 'Update ready. ', button('Reload', reload, 'primary'));
 }
 
-export function sampleBanner(shell, app, store) {
-  const has = Object.keys(app.collections).some((name) => store.data[name].some((r) => r.sample));
-  if (!has) return shell.banner('sample');
-  const remove = () =>
-    store.update((d) => {
-      for (const name of Object.keys(app.collections)) d[name] = d[name].filter((r) => !r.sample);
-      app.repair?.(d);
-    }).then(() => shell.rerender?.());
-  return shell.banner('sample', h('strong', null, 'Sample data. '), 'These entries are made up. ', button('Remove sample data', remove));
+/** Remove while sample rows exist; afterwards Restore, with a close button that hides it for good. */
+export function sampleBanner(shell, app, store, now = Date.now) {
+  const run = (action) => toggleSample({ app, store, now }, action).then(() => shell.rerender?.());
+  if (hasSample(app, store.data)) {
+    return shell.banner('sample', h('strong', null, 'Sample data. '), 'These entries are made up. ', button('Remove sample data', () => run('remove')));
+  }
+  if (sampleState(app.slug) !== 'removed') return shell.banner('sample');
+  const close = () => {
+    setSampleState(app.slug, 'dismissed');
+    shell.banner('sample');
+  };
+  return shell.banner('sample', 'Sample data removed. ', button('Restore sample data', () => run('add')),
+    button('×', close, 'close', { 'aria-label': 'Close' }));
 }
