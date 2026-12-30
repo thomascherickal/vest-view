@@ -1,0 +1,29 @@
+{
+  "name": "vest-view",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "config": { "port": 4103 },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "precache": "node scripts/precache.mjs",
+    "icons": "node scripts/icons.mjs && node scripts/precache.mjs",
+    "shots": "node scripts/shots.mjs && node scripts/precache.mjs",
+    "lines": "node scripts/lines.mjs",
+    "unit": "vitest run --coverage",
+    "e2e": "playwright test",
+    "mutate": "node scripts/mutate.mjs",
+    "test": "npm run lines && npm run unit && npm run e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63",
+    "@vitest/coverage-v8": "^5.1.2",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0",
+    "vitest": "^5.1.2"
+  }
+}
