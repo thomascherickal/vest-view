@@ -32,6 +32,7 @@ input[type='file'] { padding: 0.55rem; }
 .banners .banner { margin-inline: max(1rem, env(safe-area-inset-left)); }
 .toasts { position: fixed; inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) 1rem; display: flex; justify-content: center; pointer-events: none; z-index: 30; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 1rem; background: var(--raised); border: 1px solid var(--accent); border-radius: 14px; padding: 0.6rem 1rem; box-shadow: 0 16px 40px rgb(0 0 0 / 0.4); }
+.toast .btn { flex: none; overflow-wrap: normal; }
 .scroll-x { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; }
 th, td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; }
