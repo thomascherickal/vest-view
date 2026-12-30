@@ -1,0 +1,22 @@
+[
+  ["src/rules/money.js", "(2n * n + d) / (2n * d)", "n / d"],
+  ["src/rules/money.js", ",\\d{3})?(\\.", ",\\d{2,3})?(\\."],
+  ["src/rules/vesting.js", "if (m >= months) return units;", ""],
+  ["src/rules/vesting.js", "if (m < cliff) return 0;", "if (m <= cliff) return 0;"],
+  ["src/rules/vesting.js", "Math.floor(m / period) * period", "m"],
+  ["src/rules/vesting.js", "quarterly: 3", "quarterly: 1"],
+  ["src/rules/vesting.js", "Math.floor(m / 12)", "Math.ceil(m / 12)"],
+  ["src/rules/check.js", "splitSum(split) !== HUNDRED", "splitSum(split) > HUNDRED"],
+  ["src/rules/years.js", "BigInt(n - 1);\n  const scale", "BigInt(n);\n  const scale"],
+  ["src/rules/years.js", "offer.signOnYear === n", "offer.signOnYear <= n"],
+  ["src/rules/years.js", "each > 0n ? each : 0n", "each"],
+  ["src/rules/years.js", "row.face - equity + equityCautious", "row.face"],
+  ["src/rules/insight.js", "fall * 10 <= before.face", "fall * 10 < before.face"],
+  ["src/rules/insight.js", "month < grant.cliff", "month <= grant.cliff"],
+  ["src/rules/compare.js", "slice(0, 4)", "slice(0, 5)"],
+  ["src/rules/compare.js", "offer.currency === target ? v :", "offer.currency !== target ? v :"],
+  ["src/rules/compare.js", "c !== target && ", ""],
+  ["src/rules/dates.js", "Math.min(d, daysIn(year, month))", "d"],
+  ["src/rules/csv.js", "[=+\\-@\\t\\r]", "[+\\-@\\t\\r]"],
+  ["src/rules/questions.js", "&& offer.grants.length", ""]
+]
