@@ -7,6 +7,12 @@ export const THEMES = [
   ['techno', 'Techno'],
 ];
 
+/** Match the browser's own bar to the page colour, on load and on every change. */
+export function paintBrowserBar() {
+  const background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (background) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
+}
+
 export function setTheme(slug, theme, storage = globalThis.localStorage) {
   const id = THEMES.some(([t]) => t === theme) ? theme : 'dark';
   document.documentElement.dataset.theme = id;
@@ -15,7 +21,6 @@ export function setTheme(slug, theme, storage = globalThis.localStorage) {
   } catch {
     /* the theme still applies for this visit */
   }
-  const background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-  if (background) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
+  paintBrowserBar();
   return id;
 }

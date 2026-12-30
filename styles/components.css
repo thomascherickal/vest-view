@@ -1,11 +1,9 @@
 .btn, input, select, textarea { font: inherit; color: var(--ink); background: var(--raised); border: 1px solid var(--control); border-radius: 10px; min-height: 44px; min-width: 44px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.4rem 1rem; cursor: pointer; font-weight: 600; text-decoration: none; transition: transform 0.12s, border-color 0.12s; }
 .btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary { background: linear-gradient(110deg, var(--btn), var(--btn2)); border-color: var(--accent); color: var(--on-accent); }
 .btn.danger { color: var(--bad); border-color: var(--bad); }
 .btn:disabled { cursor: not-allowed; border-style: dashed; color: var(--muted); }
-[data-theme='playful'] .btn, [data-theme='playful'] .card { border-radius: 18px; }
-[data-theme='techno'] .btn, [data-theme='techno'] .card { border-radius: 4px; }
 input, select, textarea { padding: 0.5rem 0.75rem; width: 100%; }
 select { width: auto; max-width: 100%; }
 textarea { min-height: 6rem; resize: vertical; line-height: 1.5; }

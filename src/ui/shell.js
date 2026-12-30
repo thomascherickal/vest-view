@@ -1,5 +1,5 @@
 import { h, fill, button, select } from '../core/dom.js';
-import { THEMES, setTheme } from '../core/theme.js';
+import { THEMES, paintBrowserBar, setTheme } from '../core/theme.js';
 import { link, siteList } from './links.js';
 
 function header(app, install) {
@@ -33,6 +33,7 @@ export function mountShell(root, app) {
   const install = button('Install app', null, 'install', { hidden: true });
   const skip = h('a', { class: 'skip', href: '#main', onclick: (e) => { e.preventDefault(); main.focus(); } }, 'Skip to content');
   fill(root, skip, header(app, install), nav, banners, main, footer(), live, toasts);
+  paintBrowserBar();
 
   const items = [...app.routes.filter((r) => r.label), { path: 'data', label: 'Your data' }];
   return {

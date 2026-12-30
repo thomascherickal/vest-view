@@ -8,8 +8,6 @@ body {
   font: 1.0625rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   overflow-wrap: anywhere;
 }
-[data-theme='artistic'] body { font-family: Georgia, 'Times New Roman', serif; }
-[data-theme='techno'] body { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 1rem; }
 #app { min-height: 100dvh; display: flex; flex-direction: column; }
 h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
 h1 { font-size: clamp(1.5rem, 4vw, 2rem); color: var(--accent); }
@@ -30,7 +28,7 @@ main:focus { outline: none; }
 .tools { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .tabs { display: flex; gap: 0.35rem; overflow-x: auto; padding-block: 0.35rem; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
 .tabs a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 0.9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; color: var(--muted); }
-.tabs a[aria-current='page'] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.tabs a[aria-current='page'] { background: linear-gradient(110deg, var(--btn), var(--btn2)); color: var(--on-accent); font-weight: 700; }
 main { flex: 1; padding-block: 1.5rem 2.5rem; }
 .foot { border-top: 1px solid var(--line); padding-block: 1.25rem max(1.25rem, env(safe-area-inset-bottom)); color: var(--muted); font-size: 0.95rem; }
 .links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding: 0; margin: 0; }

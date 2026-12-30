@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { appName, screens, sampleText, home } from './app.fixture.js';
 
+const themes = ['dark', 'light', 'playful', 'professional', 'artistic', 'techno'];
 const open = async (page, hash = home) => page.goto(`./#/${hash}`);
 const sample = async (page) => {
   await open(page);
@@ -30,7 +31,7 @@ test('has no sideways scroll at 360 pixels, in every theme', async ({ page }) =>
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.setViewportSize({ width: 360, height: 740 });
   await sample(page);
-  for (const theme of ['dark', 'light', 'playful', 'professional', 'artistic', 'techno']) {
+  for (const theme of themes) {
     await page.locator('#theme').selectOption(theme);
     for (const hash of screens) {
       await open(page, hash);
@@ -39,18 +40,24 @@ test('has no sideways scroll at 360 pixels, in every theme', async ({ page }) =>
   }
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'techno');
+  const colour = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', colour);
   expect(errors).toEqual([]);
 });
 
-test('every control is at least 44 by 44 pixels', async ({ page }) => {
+test('every control is at least 44 by 44 pixels, in every theme', async ({ page }) => {
+  test.slow();
   await sample(page);
-  for (const hash of screens) {
-    await open(page, hash);
-    const small = await page.evaluate(() => [...document.querySelectorAll('button, .btn, select, textarea, input:not([type=checkbox]):not([type=radio]), label.check, .tabs a, summary, .foot a')]
-      .filter((el) => el.offsetParent !== null)
-      .map((el) => [el.tagName, el.textContent.slice(0, 30), Math.round(el.getBoundingClientRect().width), Math.round(el.getBoundingClientRect().height)])
-      .filter(([, , w, h]) => w < 44 || h < 44));
-    expect(small, hash).toEqual([]);
+  for (const theme of themes) {
+    await page.locator('#theme').selectOption(theme);
+    for (const hash of screens) {
+      await open(page, hash);
+      const small = await page.evaluate(() => [...document.querySelectorAll('button, .btn, select, textarea, input:not([type=checkbox]):not([type=radio]), label.check, .tabs a, summary, .foot a')]
+        .filter((el) => el.offsetParent !== null)
+        .map((el) => [el.tagName, el.textContent.slice(0, 30), el.offsetWidth, el.offsetHeight])
+        .filter(([, , w, h]) => w < 44 || h < 44));
+      expect(small, `${theme} ${hash}`).toEqual([]);
+    }
   }
 });
 

@@ -16,18 +16,30 @@ const ratio = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-describe.each(THEMES.map(([id]) => id))('%s theme', (id) => {
+const mid = (a, b) => `#${[1, 3, 5].map((i) => Math.round((parseInt(a.slice(i, i + 2), 16) + parseInt(b.slice(i, i + 2), 16)) / 2).toString(16).padStart(2, '0')).join('')}`;
+/** A gradient's own stops and the colour half way between each pair. */
+const stops = (...colours) => colours.flatMap((c, i) => colours.slice(i).map((d) => mid(c, d)));
+const ids = THEMES.map(([id]) => id);
+
+describe.each(ids)('%s theme', (id) => {
   const t = tokens(id);
-  it('gives every text colour 7:1 on every background', () => {
+  it('gives every text colour 7:1 on every page and card colour', () => {
+    const backs = [...stops(t.bg, t.bg2, t.bg3), t.pat, ...stops(t.surface, t.surface2), t.raised];
     for (const text of ['ink', 'muted', 'accent', 'accent2', 'good', 'warn', 'bad']) {
-      for (const back of ['bg', 'surface', 'raised']) expect(ratio(t[text], t[back]), `${text} on ${back}`).toBeGreaterThanOrEqual(7);
+      for (const back of backs) expect(ratio(t[text], back), `${text} on ${back}`).toBeGreaterThanOrEqual(7);
     }
-    expect(ratio(t['on-accent'], t.accent)).toBeGreaterThanOrEqual(7);
+  });
+  it('gives buttons and the header band 7:1 along their whole gradient', () => {
+    for (const back of stops(t.btn, t.btn2)) expect(ratio(t['on-accent'], back), back).toBeGreaterThanOrEqual(7);
+    for (const back of stops(t.band, t.band2, t.band3)) expect(ratio(t['on-band'], back), back).toBeGreaterThanOrEqual(7);
   });
   it('keeps control borders visible', () => expect(ratio(t.control, t.bg)).toBeGreaterThanOrEqual(3));
+  it('has a coloured page, never plain black or grey', () => {
+    const channels = [1, 3, 5].map((i) => parseInt(t.bg.slice(i, i + 2), 16));
+    expect(Math.max(...channels) - Math.min(...channels)).toBeGreaterThanOrEqual(4);
+  });
 });
 
-it('uses the exact colours asked for', () => {
-  expect([tokens('dark').bg, tokens('dark').accent]).toEqual(['#000000', '#d4af37']);
-  expect([tokens('light').bg, tokens('light').accent]).toEqual(['#d9d9d9', '#4d3800']);
+it('gives all six themes their own page, button and accent colours', () => {
+  for (const name of ['bg', 'btn', 'accent']) expect(new Set(ids.map((id) => tokens(id)[name])).size, name).toBe(6);
 });

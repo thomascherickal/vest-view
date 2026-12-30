@@ -9,12 +9,12 @@ legend { font-weight: 700; font-size: 1.15rem; color: var(--accent); padding: 0 
 .with-info > select { width: 100%; }
 .with-info > .tip { grid-column: 1 / -1; }
 .info { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--control); background: var(--surface); color: var(--accent2); font: italic 700 1.15rem Georgia, serif; cursor: pointer; }
-.info[aria-expanded='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.info[aria-expanded='true'] { background: linear-gradient(110deg, var(--btn), var(--btn2)); border-color: var(--accent); color: var(--on-accent); }
 .tip { background: var(--raised); border-left: 4px solid var(--accent2); border-radius: 0 10px 10px 0; padding: 0.5rem 0.75rem; margin: 0.4rem 0 0; font-size: 0.95rem; }
 .problems ul { margin: 0; padding-left: 1.2rem; }
 .problems > * { margin-bottom: 1rem; }
 .disclaimer { color: var(--muted); font-size: 0.92rem; text-align: center; margin: 1.5rem 0 0; }
-.offer { border-top: 4px solid var(--accent); display: flex; flex-direction: column; }
+.offer { display: flex; flex-direction: column; }
 .grid.offers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 .offer .legend { font-size: 0.8rem; }
 .offer:nth-child(even) { border-top-color: var(--accent2); }
@@ -24,7 +24,7 @@ legend { font-weight: 700; font-size: 1.15rem; color: var(--accent); padding: 0 
 .figure dt { color: var(--muted); font-size: 0.85rem; }
 .figure dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
 .totals { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-bottom: 1rem; }
-.total { margin: 0; border-top: 4px solid var(--accent); }
+.total { margin: 0; }
 .total.cautious { border-top-color: var(--accent2); }
 .total h2 { font-size: 1rem; color: var(--muted); margin: 0; }
 .total .row { flex-wrap: nowrap; margin: 0; }
@@ -56,7 +56,7 @@ table.money th[scope='row'] { text-align: left; position: sticky; left: 0; backg
 table.money th[scope='row'] .chip { display: block; width: max-content; font-size: 0.75rem; }
 table.money .total th, table.money .total td { font-weight: 800; border-top: 2px solid var(--accent); }
 table.money .cautious th, table.money .cautious td { color: var(--accent2); }
-.verdict { font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 700; border-left: 6px solid var(--accent); background: var(--surface); border-radius: 0 14px 14px 0; padding: 0.8rem 1rem; }
+.verdict { font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 700; background: var(--surface); border-radius: 0 14px 14px 0; padding: 0.8rem 1rem; }
 .outcome { border-left: 4px solid var(--line); padding-left: 0.8rem; margin-top: 1rem; }
 .outcome.before-cliff { border: 3px solid var(--bad); border-radius: 12px; padding: 0.8rem; }
 .alarm { color: var(--bad); font-size: 1.25rem; font-weight: 800; }

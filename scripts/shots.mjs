@@ -1,4 +1,4 @@
-// Takes the two store screenshots (dark theme, sample data) and saves them as WebP.
+// Takes the two store screenshots (first mode, sample data) and saves them as WebP.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -14,6 +14,7 @@ try {
     await page.goto(url);
     await page.getByRole('button', { name: 'Try sample data' }).click();
     await page.getByRole('button', { name: 'Remove sample data' }).waitFor();
+    await page.evaluate(() => scrollTo(0, 0));
     const png = (await page.screenshot()).toString('base64');
     const blank = await browser.newPage();
     const webp = await blank.evaluate(async (data) => {
