@@ -14,8 +14,10 @@ export function exportBanner(shell, store, now) {
   return shell.banner('export', 'You have changes that are not in a backup yet. ', h('a', { href: '#/data' }, 'Export them'), '.');
 }
 
-export function iosBanner(shell, slug, { userAgent, standalone }, storage = globalThis.localStorage) {
-  if (!/iPad|iPhone|iPod/.test(userAgent) || standalone) return;
+export function iosBanner(shell, slug, { userAgent, standalone, maxTouchPoints }, storage = globalThis.localStorage) {
+  // iPadOS 13+ says Macintosh; only the touch screen gives it away.
+  const ios = /iPad|iPhone|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+  if (!ios || standalone) return;
   const key = `${slug}:ios-note`;
   try {
     if (storage.getItem(key)) return;

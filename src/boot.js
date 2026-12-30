@@ -66,7 +66,7 @@ export async function boot(app, { root = document.getElementById('app'), win = w
       event.prompt();
     };
   });
-  banners.iosBanner(shell, app.slug, { userAgent: win.navigator.userAgent, standalone: win.navigator.standalone }, win.localStorage);
+  banners.iosBanner(shell, app.slug, { userAgent: win.navigator.userAgent, standalone: win.navigator.standalone, maxTouchPoints: win.navigator.maxTouchPoints }, win.localStorage);
   registerWorker((reload) => banners.updateBanner(shell, reload), { sw: win.navigator.serviceWorker, reload: () => win.location.reload() });
   ctx.rerender();
   return ctx;
