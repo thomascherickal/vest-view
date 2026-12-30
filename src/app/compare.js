@@ -12,7 +12,7 @@ function sides(list, currency, key, caption) {
   const money = (v) => format(v, currency);
   const rows = [1, 2, 3, 4, 5].map((n) => [`Year ${n}`, list.map((o) => money(o[key].years[n - 1]))]);
   rows.push(['4-year total', list.map((o) => money(o[key].total)), 'total'], ['Yearly average', list.map((o) => money(o[key].average)), 'total']);
-  return table(`${caption}, in ${currency}`, ['', ...list.map((o) => o.name || 'Untitled offer')], rows);
+  return table(`${caption}, in ${currency}`, ['', ...list.map((o) => o.name)], rows);
 }
 
 export function compareScreen(ctx) {

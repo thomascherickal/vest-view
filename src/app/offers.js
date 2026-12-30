@@ -21,7 +21,7 @@ function card(record) {
   const four = (key) => format(rows.slice(0, 4).reduce((sum, r) => sum + r[key], 0), record.currency);
   return h('article', { class: 'card offer' },
     h('div', { class: 'row spread' }, title, chip(record.currency)),
-    chart(rows, record.currency, { small: true }),
+    chart(rows, record.currency),
     h('dl', { class: 'figures' },
       figure('Year 1', format(rows[0].face, record.currency)),
       figure('4 years, face', four('face')),
@@ -39,7 +39,7 @@ export function offersScreen(ctx) {
   }
   return [
     h('div', { class: 'row spread' }, h('h1', null, 'Your offers'), h('a', { class: 'btn primary', href: '#/edit/new' }, 'New offer')),
-    h('div', { class: 'grid' }, offers.map(card)),
+    h('div', { class: 'grid offers' }, offers.map(card)),
     disclaimer(),
   ];
 }

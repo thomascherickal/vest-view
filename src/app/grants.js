@@ -31,11 +31,17 @@ export function grantList(ctx, draft, touch) {
     redraw();
     touch();
     ctx.toast('Grant removed.', () => {
+      if (!list.isConnected) return restore(index, gone);
       draft.grants.splice(index, 0, gone);
       redraw();
-      touch();
+      return touch();
     });
   }
+  // The person has left the editor, so put the grant back into what is stored.
+  const restore = async (index, gone) => {
+    await ctx.store.update((d) => d.offers.find((o) => o.id === draft.id)?.grants.splice(index, 0, gone));
+    ctx.rerender();
+  };
   const add = (type) => () => {
     draft.grants.push(fresh(type));
     redraw();

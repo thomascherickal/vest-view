@@ -30,7 +30,7 @@ function checkGrant(grant, index, errors) {
     units: Number(units / SCALE),
     price: read(grant.price, `the price in ${label}`, { required: true }),
     strike: grant.type === 'options' ? read(grant.strike, `the strike price in ${label}`, { required: true }) : 0n,
-    discount: read(grant.discount, `the discount in ${label}`, { max: HUNDRED }),
+    discount: read(grant.discount, `the discount in ${label}`, { required: true, max: HUNDRED }),
     months: 48, cliff: 12, split: [],
   };
   if (grant.freq === 'custom') {
@@ -53,7 +53,9 @@ function checkGrant(grant, index, errors) {
 export function checkOffer(record) {
   const errors = [];
   const read = reader(errors);
-  if (!parseDate(record.start)) errors.push('Enter the start date.');
+  const date = parseDate(record.start);
+  if (!date) errors.push('Enter the start date.');
+  else if (date.y < 2000 || date.y > 2100) errors.push('Check the start date: the year should be between 2000 and 2100.');
   const offer = {
     ...record,
     base: read(record.base, 'the base salary', { required: true }),

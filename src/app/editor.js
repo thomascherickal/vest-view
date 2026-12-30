@@ -26,7 +26,7 @@ export function editScreen(ctx, [id]) {
     const i = d.offers.findIndex((o) => o.id === draft.id);
     const record = { ...structuredClone(draft), updatedAt: ctx.now() };
     if (i < 0) d.offers.push(record);
-    else d.offers[i] = record;
+    else d.offers[i] = { ...record, answers: d.offers[i].answers };
   }).then(() => {
     saved.textContent = 'Saved';
     if (!found && ctx.win.location.hash === '#/edit/new') ctx.win.history.replaceState(null, '', `#/edit/${draft.id}`);
