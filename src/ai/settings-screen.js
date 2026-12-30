@@ -30,8 +30,7 @@ export function aiSettingsScreen(ctx) {
     h('section', { class: 'card' }, h('h2', null, 'What the assistant sees and says'),
       check(ctx, 'share', 'Share the current screen with the assistant'),
       h('p', { class: 'hint' }, 'When this is off, only your question is sent.'),
-      field('Reply length', length),
-      check(ctx, 'button', 'Show the assistant button')),
+      field('Reply length', length)),
     h('section', { class: 'card' }, h('h2', null, 'Chat history'),
       h('p', null, 'The last ten questions and answers are kept on this device so the assistant can follow the conversation.'),
       button('Clear chat history', () => {

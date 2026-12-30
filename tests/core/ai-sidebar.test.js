@@ -17,41 +17,34 @@ describe('the assistant sidebar', () => {
     expect($('.ai-toggle')).toBeNull();
     expect($$('.tabs a').map((a) => a.textContent)).not.toContain('AI settings');
   });
-  it('opens from the header, takes focus, and closes with Escape or Close', async () => {
+  it('is always open, loads the models only on a first visit, and the header button jumps to the box', async () => {
     const { fetch } = await startAi({ '/models': reply(200, { data: MODELS }) });
     const toggle = $('.ai-toggle');
     expect(toggle.getAttribute('aria-controls')).toBe('ai-panel');
+    expect(toggle.getAttribute('aria-label')).toBe('AI assistant');
     expect($$('.tabs a').map((a) => a.textContent)).toContain('AI settings');
-    expect($('#ai-panel').hidden).toBe(true);
-    expect(fetch).not.toHaveBeenCalled();
-    toggle.click();
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(document.activeElement).toBe($('#ai-question'));
+    expect($('#ai-panel').hidden).toBe(false);
+    expect($('#ai-panel [aria-label="Close"]')).toBeNull();
     expect($('#ai-panel [role="log"]').getAttribute('aria-live')).toBe('polite');
+    expect(fetch).not.toHaveBeenCalled(); // nothing at page load
+    toggle.click();
+    expect(document.activeElement).toBe($('#ai-question'));
     await tick();
     expect(fetch.mock.calls[0][0]).toBe('https://openrouter.ai/api/v1/models');
     expect($$('#ai-model-side option')).toHaveLength(3);
-    key($('#ai-question'), 'a');
     key($('#ai-question'), 'Escape');
-    expect($('#ai-panel').hidden).toBe(true);
-    expect($('#ai-panel').children).toHaveLength(0);
-    expect(document.activeElement).toBe(toggle);
-    toggle.click();
-    $('#ai-panel [aria-label="Close"]').click();
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    toggle.click();
-    toggle.click();
-    expect($('#ai-panel').hidden).toBe(true);
+    expect($('#ai-panel').hidden).toBe(false);
+    $('#ai-model-side').focus();
+    await tick();
+    expect(fetch).toHaveBeenCalledTimes(1); // once loaded is enough
   });
   it('says what is missing when offline or without a key', async () => {
     const { ctx } = await startAi();
-    $('.ai-toggle').click();
     await ask('Hello?');
     expect($('#ai-panel').textContent).toContain('Add your OpenRouter key first');
     $('#ai-panel a[href="#/ai-settings"]').click();
-    expect($('#ai-panel').hidden).toBe(true);
+    expect($('#ai-panel').hidden).toBe(false);
     ctx.win.navigator.onLine = false;
-    $('.ai-toggle').click();
     await ask('Hello?');
     expect($('#ai-panel').textContent).toContain('needs an internet connection');
   });
@@ -74,13 +67,11 @@ describe('the assistant sidebar', () => {
     await ask('Again');
     expect($('#ai-panel img')).toBeNull();
     expect(chatBodies(fetch)[1].messages).toHaveLength(4);
-    // Copy, then reopen: the conversation is still there.
+    // Copy; the conversation stays on screen.
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn(async () => {}) } });
     $('.ai-msg.assistant button').click();
     await tick();
     expect($('.ai-msg.assistant button').textContent).toBe('Copied');
-    $('.ai-toggle').click();
-    $('.ai-toggle').click();
     expect($$('.ai-msg')).toHaveLength(4);
     // Sharing off: only the question; ten turns at most.
     ctx.ai.save({ share: false, length: 'short' });

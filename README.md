@@ -40,7 +40,7 @@ After changing any shipped file, run `npm run precache` so the offline copy is r
 
 ## Privacy promise
 
-No accounts, no analytics, no cookies and no tracking. Your data is stored only in your browser. The AI assistant is optional: it works only with your own OpenRouter key, talks only to openrouter.ai, and only once you open it. Otherwise the app asks the network for nothing but its own files, and a strict Content Security Policy enforces it.
+No accounts, no analytics, no cookies and no tracking. Your data is stored only in your browser. The AI assistant is optional: it works only with your own OpenRouter key, talks only to openrouter.ai, and only once you use it. Otherwise the app asks the network for nothing but its own files, and a strict Content Security Policy enforces it.
 
 ## Licence
 

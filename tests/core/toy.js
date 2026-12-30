@@ -38,3 +38,11 @@ export const toyExplain = {
     { path: 'broken', render: () => { throw new Error('nope'); } },
   ],
 };
+/** The Explanation toy with a Sample Data tab: things grouped odd or even, notes by the thing they belong to. */
+export const toySample = {
+  ...toyExplain,
+  sampleView: { sections: [
+    { collection: 'things', title: 'Things', groupBy: (r) => (Number(r.id.slice(1)) % 2 ? 'Odd' : 'Even'), item: (r) => ({ title: r.text, lines: [`id ${r.id}`, ''], tags: r.id === 's0' ? ['first', 'zero'] : undefined }) },
+    { collection: 'notes', title: 'Notes', groupBy: (r, all) => all.things.find((t) => t.id === r.thingId).text, item: (r) => ({ title: r.id }) },
+  ] },
+};

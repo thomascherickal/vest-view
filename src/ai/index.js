@@ -6,9 +6,9 @@
  *     context: (data) => 'a short summary of the saved data',  // optional, sent when screen sharing is on
  *   }
  *
- * boot.js then adds the "AI settings" tab (route `ai-settings`) and calls mountAi, which puts the "AI" button in the
- * header. Without the field the app has no AI at all. Everything goes to openrouter.ai with the person's own key
- * (localStorage `<slug>:ai-key`, never exported); offline the rest of the app works as before.
+ * boot.js then adds the "AI settings" tab (route `ai-settings`) and calls mountAi, which docks the assistant beside the
+ * page and puts an "AI" button in the header that jumps to it. Without the field the app has no AI at all. Everything
+ * goes to openrouter.ai with the person's own key (localStorage `<slug>:ai-key`, never exported); offline the rest of the app works as before.
  */
 import { createAi } from './state.js';
 import { mountSidebar } from './sidebar.js';

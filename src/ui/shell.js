@@ -35,7 +35,7 @@ export function mountShell(root, app) {
   fill(root, skip, header(app, install), nav, banners, main, footer(), live, toasts);
   paintBrowserBar();
 
-  const items = [...(app.explain ? [{ path: 'explain', label: 'Explanation' }] : []), ...app.routes.filter((r) => r.label), { path: 'data', label: 'Your data' }, ...(app.ai ? [{ path: 'ai-settings', label: 'AI settings' }] : [])];
+  const items = [...(app.explain ? [{ path: 'explain', label: 'Explanation' }] : []), ...app.routes.filter((r) => r.label), ...(app.sampleView ? [{ path: 'sample-data', label: 'Sample Data' }] : []), { path: 'data', label: 'Your data' }, ...(app.ai ? [{ path: 'ai-settings', label: 'AI settings' }] : [])];
   return {
     main,
     tools: root.querySelector('.tools'),

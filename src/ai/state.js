@@ -6,7 +6,7 @@ import { ROUTER } from './rank.js';
 import { catalog, chat } from './openrouter.js';
 import { recordError, lastError, localDiagnosis, FIXES } from './errors.js';
 
-export const DEFAULTS = { model: ROUTER, freeOnly: true, share: true, length: 'normal', button: true };
+export const DEFAULTS = { model: ROUTER, freeOnly: true, share: true, length: 'normal' };
 const LENGTHS = { short: ' Keep this reply short: at most 80 words.', normal: '', long: ' You may write up to 500 words when it helps.' };
 const TURNS = 10; // turns of history kept and sent
 const SCREEN = 6000; // characters of the screen sent
@@ -21,11 +21,12 @@ export function createAi(ctx) {
   const saved = local(app.slug, win.localStorage);
   const listeners = new Set();
   const fetch = (...args) => win.fetch(...args);
-  const changed = () => listeners.forEach((fn) => fn());
+  const changed = (what) => listeners.forEach((fn) => fn(what));
   const ai = {
     saved,
     fetch,
-    settings: () => ({ ...DEFAULTS, ...saved.get('settings', {}) }),
+    // `button` (the old "Show the assistant button") is dropped on read, so the next save forgets it.
+    settings: () => { const { button, ...kept } = { ...DEFAULTS, ...saved.get('settings', {}) }; return kept; },
     save(patch) {
       saved.set('settings', { ...ai.settings(), ...patch });
       changed();
@@ -40,9 +41,9 @@ export function createAi(ctx) {
       changed();
     },
     online: () => win.navigator.onLine !== false,
-    models: (force = false) => catalog(saved, fetch, Date.now(), force),
+    models: (force = false) => catalog(saved, fetch, Date.now(), force).then((list) => { changed('models'); return list; }),
     history: () => saved.get('history', []),
-    clearHistory: () => saved.set('history'),
+    clearHistory: () => { saved.set('history'); changed('history'); },
     /** The model's reply, switching models on a rate limit. Failures are kept for "Explain the error". */
     async call(messages, notify, keep = true) {
       const key = ai.key();

@@ -23,9 +23,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 const openPanel = async (page) => {
-  await page.getByRole('button', { name: 'AI', exact: true }).click();
   const panel = page.getByRole('complementary', { name: 'AI assistant' });
-  await expect(panel).toBeVisible();
+  await expect(panel).toBeVisible(); // always there
+  await page.getByRole('button', { name: 'AI assistant', exact: true }).click();
+  await expect(panel.getByLabel('Your question')).toBeFocused();
   return panel;
 };
 
@@ -36,7 +37,6 @@ test('sends a question from the sidebar and shows the answer', async ({ page }) 
   await page.getByRole('button', { name: 'Save key' }).click();
   await expect(page.locator('#ai-model')).toHaveValue('openrouter/free');
   const panel = await openPanel(page);
-  await expect(panel.getByLabel('Your question')).toBeFocused();
   await panel.getByLabel('Your question').fill('How often should I rehearse?');
   await panel.getByRole('button', { name: 'Send' }).click();
   await expect(panel.getByRole('log')).toContainText('Say each story aloud twice a day.');
@@ -44,8 +44,7 @@ test('sends a question from the sidebar and shows the answer', async ({ page }) 
   expect(sent[0].messages.at(-1)).toEqual({ role: 'user', content: 'How often should I rehearse?' });
   expect(JSON.stringify(sent)).not.toContain('sk-or-v1-made-up-test-key');
   await page.keyboard.press('Escape');
-  await expect(panel).toBeHidden();
-  await expect(page.getByRole('button', { name: 'AI', exact: true })).toBeFocused();
+  await expect(panel).toBeVisible();
 });
 
 test('the question drop-down works on a phone, with no sideways scroll in any theme', async ({ page }) => {
@@ -68,7 +67,6 @@ test('the question drop-down works on a phone, with no sideways scroll in any th
     await page.keyboard.press('Escape');
     await expect(list).toBeHidden();
     await expect(panel).toBeVisible();
-    await panel.getByRole('button', { name: 'Close' }).click();
   }
 });
 
@@ -81,4 +79,19 @@ test('explains being offline from the built-in rules', async ({ page, context })
   await expect(panel.getByRole('log')).toContainText('needs an internet connection');
   await panel.getByRole('button', { name: 'Explain the error' }).click();
   await expect(panel.getByRole('log')).toContainText('No connection');
+});
+
+test('stays docked beside the page on wide screens and after it on narrow ones, in every theme, and never prints', async ({ page }) => {
+  await page.goto('./#/');
+  for (const [width, theme] of [[1280, 'professional'], [1000, 'light'], [1024, 'professional'], [820, 'playful'], [360, 'techno']]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.locator('#theme').selectOption(theme);
+    const box = (s) => page.locator(s).evaluate((el) => el.getBoundingClientRect().toJSON());
+    const [panel, main, foot] = [await box('#ai-panel'), await box('main'), await box('.foot')];
+    if (width >= 1000) expect(Math.max(main.right, foot.right), `${theme} ${width}`).toBeLessThanOrEqual(panel.left + 1);
+    else expect([main.bottom <= panel.top + 1, panel.bottom <= foot.top + 1], `${theme} ${width}`).toEqual([true, true]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${theme} ${width}`).toBeLessThanOrEqual(width);
+  }
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#ai-panel')).toBeHidden();
 });

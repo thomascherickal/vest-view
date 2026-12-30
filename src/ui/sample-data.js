@@ -23,13 +23,17 @@ export function setSampleState(slug, value, storage = globalThis.localStorage) {
 
 export const hasSample = (app, data) => Object.keys(app.collections).some((name) => data[name].some((r) => r.sample));
 
-/** Adds the sample rows, skipping any id already there, then repairs. */
-export function addSample(app, doc, now) {
+const total = (app, doc) => Object.keys(app.collections).reduce((n, name) => n + doc[name].length, 0);
+
+/** Adds the sample rows (all, or the ones `keep` says yes to), skipping any id already there, then repairs. Returns how many were added. */
+export function addSample(app, doc, now, keep = () => true) {
+  const before = total(app, doc);
   for (const [name, records] of Object.entries(app.sample(now))) {
     const ids = new Set(doc[name].map((r) => r.id));
-    doc[name].push(...records.filter((r) => !ids.has(r.id)));
+    doc[name].push(...records.filter((r) => !ids.has(r.id) && keep(r)));
   }
   app.repair?.(doc);
+  return total(app, doc) - before; // counted after repair, which may drop rows
 }
 
 export function removeSample(app, doc) {

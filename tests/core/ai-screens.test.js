@@ -11,10 +11,10 @@ describe('the shared screens with the assistant on', () => {
     go(ctx, 'data');
     expect($('main .lead').textContent).toContain('except the questions you send to the AI assistant');
   });
-  it('can be closed when already closed', async () => {
+  it('docks the assistant after the page content, before the footer', async () => {
     const { ctx } = await startAi();
-    ctx.assistant.sidebar.hide();
-    expect($('#ai-panel').hidden).toBe(true);
+    expect(ctx.assistant.sidebar.panel.previousElementSibling).toBe($('main'));
+    expect(ctx.assistant.sidebar.panel.nextElementSibling).toBe($('.foot'));
   });
   it('sends no summary when the app gives none, and adds the reply length', () => {
     const app = { ...toyAi, ai: { queries: [] } };

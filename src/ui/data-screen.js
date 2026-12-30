@@ -45,6 +45,7 @@ function deleteSection(ctx) {
     await ctx.store.update((doc) => { doc.meta = {}; }, { quiet: true });
     const ai = local(ctx.app.slug);
     FORGET.forEach((name) => ai.set(name));
+    ctx.ai?.clearHistory(); // the docked assistant redraws without the old conversation
     ctx.toast('All your data was deleted.');
     ctx.go('');
   }, 'danger', { disabled: true });

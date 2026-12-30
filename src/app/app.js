@@ -3,6 +3,10 @@ import { offersScreen } from './offers.js';
 import { yearsScreen } from './years.js';
 import { compareScreen } from './compare.js';
 import { editScreen } from './editor.js';
+import { checkOffer } from '../rules/check.js';
+import { yearRows } from '../rules/years.js';
+import { format } from '../rules/money.js';
+import { pretty } from '../rules/dates.js';
 
 const text = 'str';
 const grant = {
@@ -19,6 +23,23 @@ const offer = {
 };
 const rate = { id: text, from: currency, to: currency, rate: text, on: 'num', updatedAt: 'num', sample: { opt: 'bool' } };
 
+const equity = (g) => `${Number(g.units).toLocaleString('en-US')} ${g.type === 'rsu' ? 'RSUs' : 'options'} at ${g.price}`;
+/** The Sample Data tab: every sample offer, grouped by its currency (exchange rates start empty). */
+const sampleView = {
+  sections: [
+    { collection: 'offers', title: 'Offers', groupBy: (r) => r.currency,
+      item: (r) => {
+        const rows = yearRows(checkOffer(r).offer); // every sample offer passes the checks
+        const total = (n) => `${r.currency} ${format(rows.slice(0, n).reduce((sum, y) => sum + y.face, 0), r.currency)}`;
+        const money = (v) => `${r.currency} ${Number(v).toLocaleString(r.currency === 'INR' ? 'en-IN' : 'en-US')}`;
+        const pay = [`Base ${money(r.base)}`, `bonus ${r.bonusKind === 'percent' ? `${r.bonus}%` : money(r.bonus)}`, r.signOn && `sign-on ${money(r.signOn)}`];
+        return { title: r.name, lines: [`Starts ${pretty(r.start)}`, pay.filter(Boolean).join(', '), `Year 1: ${total(1)}; 4 years: ${total(4)}`,
+          r.grants.map(equity).join('; ') || 'No equity', r.clawback && `Clawback: ${r.clawback}`, r.answers.kind && `Recruiter says: ${r.answers.kind}`],
+          tags: r.grants.length ? r.grants.map((g) => (g.type === 'rsu' ? 'RSUs' : 'Options')) : ['Cash only'] };
+      } },
+  ],
+};
+
 export const app = {
   slug: 'vest-view',
   name: 'Vest View',
@@ -28,6 +49,7 @@ export const app = {
   collections: { offers: offer, rates: rate },
   labels: { offers: 'offers', rates: 'exchange rates' },
   sample,
+  sampleView,
   explain: {
     what: "Vest View shows what a job offer really pays, year by year. It adds up salary, bonus, RSUs, options, signing bonuses, cliffs and vesting, so you can see which year is strong, which drops, and how much is only a promise. Figures are estimates before tax, not financial, tax or legal advice.",
     steps: [

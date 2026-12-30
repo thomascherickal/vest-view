@@ -130,7 +130,7 @@ html .in-bar { fill: #000; }
 :where([data-theme='artistic']) .card { background: linear-gradient(135deg, var(--surface), var(--surface2)); border: 0; border-radius: 20px; padding: 1.6rem; outline: 2px dashed var(--d1); outline-offset: -10px; box-shadow: 0 8px 22px rgb(0 0 0 / 0.2); }
 :where([data-theme='artistic']) .btn { border: 2px dashed var(--control); border-radius: 8px; }
 :where([data-theme='artistic']) .btn.primary { background: linear-gradient(110deg, var(--btn), var(--btn2)); border: 2px solid var(--ink); }
-@media (min-width: 40rem) {
+@media (min-width: 40rem) and (max-width: 999.98px), (min-width: 65rem) {
   [data-theme='artistic'] .grid:not(.stats) > .card:first-child { grid-column: 1 / -1; }
 }
 [data-theme='artistic'] .banners .banner { border: 2px dashed var(--d1); border-radius: 16px; }

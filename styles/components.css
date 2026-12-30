@@ -49,6 +49,17 @@ dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 .explain-preview { display: block; max-height: 520px; overflow: auto; overscroll-behavior: contain; margin-bottom: 1rem; padding: 1rem; border: 2px dashed var(--accent); border-radius: 16px; background: var(--bg); }
 .explain-preview::before { content: 'Preview'; display: inline-block; margin-bottom: 0.6rem; padding: 0.05rem 0.65rem; border: 1px solid currentcolor; border-radius: 999px; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
 .explain-actions { margin-top: 0.25rem; }
+.sample-section { margin-top: 1.5rem; }
+.sample-jump { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0; margin: 0 0 1rem; }
+.sample-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; }
+.sample-group { margin-top: 1.25rem; }
+.sample-group > .row { margin-bottom: 0.5rem; }
+.sample-group h3 { margin: 0; scroll-margin-top: 1rem; }
+.sample-cards { list-style: none; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding: 0; margin: 0; }
+.sample-cards > .card { margin: 0; padding: 0.85rem 1rem; }
+.sample-card h4 { margin: 0 0 0.4rem; font-size: 1rem; }
+.sample-card p { margin: 0 0 0.35rem; font-size: 0.95rem; }
+.sample-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 @media print {
   .top, .tabs, .foot, .banners, .toasts, .no-print, .skip { display: none !important; }
   :root { --bg: #fff; --surface: #fff; --raised: #fff; --ink: #000; --muted: #222; --accent: #000; --accent2: #000; --line: #999; }

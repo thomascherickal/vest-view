@@ -81,13 +81,11 @@ describe('AI settings', () => {
     await tick();
     expect(win.location.assign).toHaveBeenCalledTimes(1);
   });
-  it('changes what is shared, the reply length, the button, and clears the chat', async () => {
+  it('changes what is shared, the reply length, and clears the chat', async () => {
     const { ctx } = await settings();
     toggleBox('Share the current screen');
     typeIn($$('main select').at(-1), 'long', 'change');
-    toggleBox('Show the assistant button');
-    expect(ctx.ai.settings()).toMatchObject({ share: false, length: 'long', button: false });
-    expect($('.ai-toggle').hidden).toBe(true);
+    expect(ctx.ai.settings()).toMatchObject({ share: false, length: 'long' });
     ctx.ai.saved.set('history', [{ role: 'user', content: 'x' }]);
     click('Clear chat history');
     expect(ctx.ai.history()).toEqual([]);

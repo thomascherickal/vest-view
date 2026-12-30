@@ -40,7 +40,7 @@ describe('Explain the error and Fix the error', () => {
     expect(chat).not.toHaveBeenCalled();
     click('Open Your data to export a backup');
     expect(ctx.win.location.hash).toBe('#/data');
-    expect($('#ai-panel').hidden).toBe(true);
+    expect($('#ai-panel').hidden).toBe(false);
   });
   it('ask the model in plain words, with the key hidden, and keep the error it explains', async () => {
     const { chat } = await withModel('Your key was wrong. Paste it again.');

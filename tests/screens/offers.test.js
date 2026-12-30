@@ -90,6 +90,6 @@ describe('years screen', () => {
     expect(ctx.win.location.hash).toBe('#/edit/sample-a');
     await ctx.store.update((d) => d.offers.splice(1));
     go(ctx, 'years');
-    expect($('.no-print select')).toBeNull();
+    expect($('main .no-print select')).toBeNull();
   });
 });

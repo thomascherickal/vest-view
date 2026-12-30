@@ -10,8 +10,7 @@ const RUN = {
     ctx.ai.save({ model: ROUTER });
     ui.note('Switched to the free model router. Send your question again.');
   },
-  open_settings: (ctx, ui) => {
-    ui.hide();
+  open_settings: (ctx) => {
     ctx.go('ai-settings');
     setTimeout(() => document.getElementById('ai-key')?.focus(), 50); // after the route has drawn and focused main
   },
@@ -20,10 +19,7 @@ const RUN = {
     ctx.rerender();
     ui.note('Your data was checked and repaired.');
   }),
-  export_data: (ctx, ui) => {
-    ui.hide();
-    ctx.go('data');
-  },
+  export_data: (ctx) => ctx.go('data'),
 };
 
 /** Anything not in the list, "constructor" included, does nothing. */

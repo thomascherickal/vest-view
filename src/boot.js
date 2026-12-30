@@ -8,6 +8,7 @@ import * as banners from './ui/banners.js';
 import { dataScreen } from './ui/data-screen.js';
 import { aboutScreen } from './ui/about-screen.js';
 import { explainRoute } from './ui/explain.js';
+import { sampleRoute } from './ui/sample-screen.js';
 import { aiRoute, mountAi } from './ai/index.js';
 
 const BUILT_IN = [{ path: 'data', render: dataScreen }, { path: 'about', render: aboutScreen }];
@@ -39,7 +40,8 @@ export async function boot(app, { root = document.getElementById('app'), win = w
   ctx.rerender = () => {
     cleanups.splice(0).forEach((fn) => fn());
     const { path, params } = parseHash(win.location.hash);
-    const route = [...app.routes, ...BUILT_IN, ...(app.ai ? [aiRoute] : []), ...(app.explain ? [explainRoute] : [])].find((r) => r.path === path) ?? app.routes[0];
+    const extra = [...(app.ai ? [aiRoute] : []), ...(app.explain ? [explainRoute] : []), ...(app.sampleView ? [sampleRoute] : [])];
+    const route = [...app.routes, ...BUILT_IN, ...extra].find((r) => r.path === path) ?? app.routes[0];
     shell.setNav(route.path);
     fill(shell.main, route.render(ctx, params));
   };
