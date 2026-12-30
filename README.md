@@ -8,18 +8,42 @@ See what a job offer really pays, year by year: salary, bonus, RSUs, options, cl
 
 ## What it does
 
-- Type an offer once and see years 1 to 5 from your start date, in a chart and an exact table.
-- Set face value beside a cautious value with an equity discount for each grant.
-- Flag a year that falls more than 10%, and say why.
-- Show what you keep and lose if you leave in any month.
-- Compare up to four offers, using only exchange rates you type.
-- Print, export a CSV, back up and restore your data.
+- Type an offer once and see years 1 to 5 from your start date, in a stacked chart and an exact table.
+- Set face value beside a cautious value that discounts each equity grant.
+- Get a warning, with the reason, when a year falls more than 10%.
+- Pick any month to see what you keep and lose if you leave.
+- Compare up to four offers, using only the exchange rates you type.
+- Print, export a CSV, and back up or restore your data as JSON.
 
 Estimates before tax. Not financial, tax or legal advice.
 
+## How to use it
+
+Open the Sample Data tab to look around: it groups the sample offers by currency, and you can add all of them, one group, or remove them again. Or add your own offer and type what the letter says, then open Years, and add a second offer to open Compare.
+
+## Themes
+
+Dark, Light, Playful, Professional, Artistic and Techno. Professional is the default, and your choice is remembered in your browser.
+
+## Privacy and offline
+
+Your data lives only in your browser (IndexedDB). No accounts, no sign-in, no analytics, no cookies. After one visit the app works offline through a service worker. Use Your data to export or import a JSON backup.
+
+The AI assistant is optional. It works only with your own OpenRouter API key, never a subscription, and talks only to openrouter.ai once you use it. The key stays in this browser and is never exported. A strict Content Security Policy enforces this.
+
+## Install it
+
+- Chrome or Edge: choose Install app.
+- Android: browser menu, then Install app.
+- iPhone or iPad: Share, then Add to Home Screen.
+
+## Tech stack
+
+Plain JavaScript modules, no build step and no runtime dependency, with IndexedDB storage and a service worker. Vitest, jsdom and Playwright are development tools only.
+
 ## Run it
 
-No build step and no runtime dependency. You need Node 20 or newer for the development tools.
+Needs Node 20 or newer.
 
 ```bash
 npm install
@@ -34,13 +58,7 @@ Then open the address it prints.
 npm test
 ```
 
-This checks file lengths, runs the unit and integration tests with a 100% coverage gate, then the browser tests (desktop, phone and tablet). The browser tests use your installed Google Chrome. `npm run mutate` plants deliberate faults in the rules and checks that a test catches each one.
-
-After changing any shipped file, run `npm run precache` so the offline copy is refreshed (the tests fail if you forget).
-
-## Privacy promise
-
-No accounts, no analytics, no cookies and no tracking. Your data is stored only in your browser. The AI assistant is optional: it works only with your own OpenRouter key, talks only to openrouter.ai, and only once you use it. Otherwise the app asks the network for nothing but its own files, and a strict Content Security Policy enforces it.
+This checks file lengths, runs the unit tests with a 100% coverage gate, then the Playwright browser tests (desktop, phone and tablet) in your installed Google Chrome. `npm run mutate` plants deliberate faults in the rules and checks that a test catches each one. After changing any shipped file, run `npm run precache` to refresh the offline copy.
 
 ## Licence
 
