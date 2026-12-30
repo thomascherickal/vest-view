@@ -7,6 +7,7 @@ import { mountShell } from './ui/shell.js';
 import * as banners from './ui/banners.js';
 import { dataScreen } from './ui/data-screen.js';
 import { aboutScreen } from './ui/about-screen.js';
+import { explainRoute } from './ui/explain.js';
 import { aiRoute, mountAi } from './ai/index.js';
 
 const BUILT_IN = [{ path: 'data', render: dataScreen }, { path: 'about', render: aboutScreen }];
@@ -16,7 +17,7 @@ export function parseHash(hash) {
   return { path, params: params.map(decodeURIComponent) };
 }
 
-export async function boot(app, { root = document.getElementById('app'), win = window, now = Date.now, ...storeOptions } = {}) {
+export async function boot(app, { root = document.getElementById('app'), win = window, now = Date.now, landing, ...storeOptions } = {}) {
   setTheme(app.slug, document.documentElement.dataset.theme);
   const shell = mountShell(root, app);
   const channel = win.BroadcastChannel ? new win.BroadcastChannel(app.slug) : undefined;
@@ -38,7 +39,7 @@ export async function boot(app, { root = document.getElementById('app'), win = w
   ctx.rerender = () => {
     cleanups.splice(0).forEach((fn) => fn());
     const { path, params } = parseHash(win.location.hash);
-    const route = [...app.routes, ...BUILT_IN, ...(app.ai ? [aiRoute] : [])].find((r) => r.path === path) ?? app.routes[0];
+    const route = [...app.routes, ...BUILT_IN, ...(app.ai ? [aiRoute] : []), ...(app.explain ? [explainRoute] : [])].find((r) => r.path === path) ?? app.routes[0];
     shell.setNav(route.path);
     fill(shell.main, route.render(ctx, params));
   };
@@ -70,6 +71,8 @@ export async function boot(app, { root = document.getElementById('app'), win = w
   });
   banners.iosBanner(shell, app.slug, { userAgent: win.navigator.userAgent, standalone: win.navigator.standalone, maxTouchPoints: win.navigator.maxTouchPoints }, win.localStorage);
   registerWorker((reload) => banners.updateBanner(shell, reload), { sw: win.navigator.serviceWorker, reload: () => win.location.reload() });
+  // A fresh visit (no address at all) opens the landing pane; an explicit #/ still opens the main screen.
+  if (landing && app.explain && !win.location.hash) win.history.replaceState(null, '', `#/${landing}`);
   ctx.rerender();
   return ctx;
 }

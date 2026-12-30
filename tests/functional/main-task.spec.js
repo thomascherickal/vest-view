@@ -17,7 +17,7 @@ const type = async (page, name, text) => {
 
 test('types in Offer A and reads the years using only the keyboard', async ({ page }) => {
   await page.clock.install({ time: new Date(2027, 0, 15, 9, 0, 0) });
-  await page.goto('./');
+  await page.goto('./#/');
   await tabTo(page, page.getByRole('button', { name: 'Add my offer' }));
   await page.keyboard.press('Enter');
   await type(page, 'Offer name', 'Offer A');

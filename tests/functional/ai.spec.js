@@ -50,7 +50,7 @@ test('sends a question from the sidebar and shows the answer', async ({ page }) 
 
 test('the question drop-down works on a phone, with no sideways scroll in any theme', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('./');
+  await page.goto('./#/');
   for (const theme of themes) {
     await page.locator('#theme').selectOption(theme);
     const panel = await openPanel(page);
@@ -73,7 +73,7 @@ test('the question drop-down works on a phone, with no sideways scroll in any th
 });
 
 test('explains being offline from the built-in rules', async ({ page, context }) => {
-  await page.goto('./');
+  await page.goto('./#/');
   const panel = await openPanel(page);
   await context.setOffline(true);
   await panel.getByLabel('Your question').fill('Hello?');

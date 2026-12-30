@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { appName, screens as appScreens, sampleText, home } from './app.fixture.js';
 
 const themes = ['dark', 'light', 'playful', 'professional', 'artistic', 'techno'];
-const screens = [...appScreens, 'ai-settings'];
+const screens = [...appScreens, 'ai-settings', 'explain'];
 test.beforeEach(({ page }) => page.route('https://openrouter.ai/**', (r) => r.fulfill({ json: { data: [] }, headers: { 'access-control-allow-origin': '*' } }))); // never the real network
 const open = async (page, hash = home) => page.goto(`./#/${hash}`);
 const sample = async (page) => {

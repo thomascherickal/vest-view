@@ -28,6 +28,17 @@ export const app = {
   collections: { offers: offer, rates: rate },
   labels: { offers: 'offers', rates: 'exchange rates' },
   sample,
+  explain: {
+    what: "Vest View shows what a job offer really pays, year by year. It adds up salary, bonus, RSUs, options, signing bonuses, cliffs and vesting, so you can see which year is strong, which drops, and how much is only a promise. Figures are estimates before tax, not financial, tax or legal advice.",
+    steps: [
+      "Open Offers and press New offer. Type what the offer letter says: salary, bonus, equity and vesting.",
+      "Check the chart on the offer card: guaranteed pay and promised pay are shown apart.",
+      "Open Years to see each year's total and where it drops, for example after a signing bonus ends.",
+      "Add a second offer and open Compare to see which pays more in year one and over four years.",
+      "Use the questions in the app to ask the recruiter about anything that looks unclear.",
+    ],
+    preview: "",
+  },
   ai: {
     queries: [
       "Explain the difference between RSUs and stock options in plain words.",

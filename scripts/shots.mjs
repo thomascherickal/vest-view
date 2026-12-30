@@ -11,7 +11,7 @@ await mkdir('docs/screenshots', { recursive: true });
 try {
   for (const [name, width, height] of [['desktop', 1280, 800], ['mobile', 390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height }, serviceWorkers: 'block' });
-    await page.goto(url);
+    await page.goto(`${url}#/`);
     await page.getByRole('button', { name: 'Try sample data' }).click();
     await page.getByRole('button', { name: 'Remove sample data' }).waitFor();
     await page.evaluate(() => scrollTo(0, 0));
